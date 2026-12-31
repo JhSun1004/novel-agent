@@ -231,7 +231,7 @@ const deskUI=(()=>{
  function imported(res){
    modal('已导入并建档',`<p>已同步 ${res.count} 篇，离线生成 ${res.added} 条候选。原稿没有改变。</p>
     <p>想查人物？先整理一个主角。想接着写？直接打开工作稿。这些候选可以以后再审。</p>
-    <p class="tip">按人物整理免费。AI 智能建档可提取关系、动机和伏笔，确认发送后才调用模型。</p>`,
+    <p class="tip">按人物整理在本机完成。AI 智能建档可提取关系、动机和伏笔，确认发送后才调用模型。</p>`,
     btn('d-edit',book.current?'继续工作稿':'写第 '+book.number+' 章')+btn('s-open','AI 智能建档','model')+btn('s-open','按人物整理','people','primary','people'));
  }
  function setup(){
@@ -258,7 +258,7 @@ const deskUI=(()=>{
    const ready=!!service.endpoint;
    const match=ready&&profile.endpoint===service.endpoint;
    modal('接入自己的 API',`<div class="t-guide">
-     <p>稿件由你的工作台直连所选模型服务。预览免费，生成费用由服务商收取。</p>
+     <p>稿件由你的工作台直连所选模型服务。预览时不会发送正文，外部服务可能按用量计费。</p>
      <h3>1　连接服务 ${label(ready?'已提供凭据':'等待配置',ready?'ready':'check')}</h3>
      ${ready?'<p class="raw">'+esc(service.endpoint)+'</p><small>尚未发出测试请求，请核对服务地址。</small>':
        '<p>'+(data.demo?'当前是临时示例。使用真实密钥时，请先退出示例并打开自己的作品。':'切换到桌面启动器，点「连接外部 API（本次运行）」。')+'</p>'}

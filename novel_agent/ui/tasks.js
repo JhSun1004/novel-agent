@@ -28,7 +28,7 @@ const taskUI=(()=>{
  }
  function section(s,i){
    const links={consistency:btn('nav','核对改稿影响','impact','plain'),people:btn('s-open','按人物核对','people','plain'),threads:btn('nav','查看剧情规划','planning','plain'),
-     review:btn('nav','打开自主审稿','editor','plain'),archive:btn('s-open','免费按人物整理','people')+
+     review:btn('nav','打开自主审稿','editor','plain'),archive:btn('s-open','按人物整理','people')+
       (s.canBuild?btn('archive','预览离线建档'):'')+(result.spec.offline?'':btn('t-archive','选择建档章节'))};
    return `<details class="t-step" ${i===0||s.items.length<2?'open':''}>
     <summary>${i+1}　${esc(s.title)}　<small>${s.total?s.total+' 条'+(s.total>s.items.length?' · 展示前 '+s.items.length+' 条':''):'已检查'}</small></summary>

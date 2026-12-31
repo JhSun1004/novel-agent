@@ -11,7 +11,7 @@ const smartUI=(()=>{
    return `<section class="d-box s-home"><div class="s-flex"><span class="s-symbol">${icon('people',20)}</span>
     <div class="grow"><h3>${people?'先整理主要人物':'整理作品档案'}</h3><small>${total} 章已收录${people?' · 找到 '+people+' 个待核对的名字':''}。也可以跳过，直接写下一章。</small></div></div>
     <div class="s-buttons">${goBtn('按人物整理','people','primary')}${goBtn('AI 智能建档','model')}${pending?goBtn('审核 AI 候选 · '+pending,'review','plain'):''}</div>
-    <small>按人物整理免费。AI 建档会先预览，确认后才发送。</small></section>`;
+    <small>按人物整理在本机完成。AI 建档会先预览，确认后才发送。</small></section>`;
  }
  function getGroups(){
    const byName=new Map();
@@ -71,7 +71,7 @@ const smartUI=(()=>{
       ${g.caution?label(g.pending.length>2000?'请分批处理':g.blocked?'存在不同身份':'核对是否同一人','check'):label(g.owners.size?'补充已有卡':'新人物','person')}
       ${btn('s-individual','逐处核对',i,'plain')}</div>
       <details data-proof="${i}"><summary>查看原句　${esc(idx.mentions[g.pending[0]].quote.slice(0,45))}</summary><div></div></details></div>`).join('')}</div>`:
-    '<div class="s-pad">'+(data.queue.length?btn('archive','先运行免费离线建档','','primary'):goBtn('用 AI 补充人物与关系','model','primary'))+'</div>'}`;
+    '<div class="s-pad">'+(data.queue.length?btn('archive','先运行离线建档','','primary'):goBtn('用 AI 补充人物与关系','model','primary'))+'</div>'}`;
  }
  function updateCount(){
    const checked=[...document.querySelectorAll('[data-person]:checked')];
@@ -93,7 +93,7 @@ const smartUI=(()=>{
      ${form('从',`<select id="s-first">${options(range[0])}</select>`)}${form('到',`<select id="s-last">${options(range[1])}</select>`)}</div>
      <p id="s-size"></p><small>每批最多 60 次请求。长章节自动分段，完成的分段会保留。同一范围、正文和模型下重试，会跳过完成的部分。</small></div>
     <div class="s-step"><b>3　核对发送内容</b><p>仅使用所选正文。为衔接剧情，每段可附带这批前两段各最多 480 字的末尾。不会发送草稿、聊天或整库档案。</p>
-    <div class="s-buttons">${btn('s-preview','预览请求 · 不发送','','primary','arrow')}${goBtn('改用免费整理','people','plain')}</div></div></div>`;
+    <div class="s-buttons">${btn('s-preview','预览请求 · 不发送','','primary','arrow')}${goBtn('改用离线整理','people','plain')}</div></div></div>`;
  }
  function size(){
    range=[+$('#s-first').value,+$('#s-last').value];
