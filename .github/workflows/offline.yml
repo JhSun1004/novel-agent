@@ -18,7 +18,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -B -X utf8 -m unittest discover -s tests
       - run: python -B -X utf8 tests/check_launcher.py
-      - run: node tests/test_demo.cjs 零点来电.html
+      - run: python -B -X utf8 -m novel_agent demo --html "$env:RUNNER_TEMP/radio.html"
+      - run: node tests/test_demo.cjs "$env:RUNNER_TEMP/radio.html"
       - run: node tests/test_paragraphs.cjs
       - run: python -B -X utf8 -m novel_agent longform --out offline.json
       - run: python -B -X utf8 tools/package.py
