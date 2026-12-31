@@ -154,7 +154,7 @@ class SmartArchive:
             quote=writing.router.quote(book.db,pool,"archive",[p["messages"] for p in parts])
         warning=limits["blocked"]
         if not cfg["model"]:
-            warning="尚未选择模型。可先查看发送内容，或用免费离线整理。"
+            warning="尚未选择模型。可先查看发送内容，或先在本机整理。"
         elif cfg.get("endpoint"):
             try:
                 provider.credentials(cfg["endpoint"])

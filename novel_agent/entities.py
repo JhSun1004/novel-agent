@@ -5,7 +5,7 @@ from collections import defaultdict
 
 from .ledger import digest, evaluate, ident, label, prefixes, require
 from .reading import SUBJECT
-from .signals import KINDS, ROLE, VERBS, parse
+from .signals import ROLE, VERBS, parse
 
 
 def code(prefix, *fields):

@@ -1,6 +1,6 @@
 """Author-directed prose suggestions. No manuscript edits, canon updates or numeric quality score."""
 import re
-from collections import Counter, defaultdict
+from collections import defaultdict
 from statistics import median
 
 from . import behavior, voice
