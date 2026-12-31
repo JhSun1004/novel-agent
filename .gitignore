@@ -61,7 +61,6 @@
 !/tools/Launcher.cs
 !/tools/portable_check.py
 !/tools/package.py
-!/零点来电.html
 !/novel_agent/citations.py
 !/novel_agent/part_events.py
 !/tests/test_semantic_evidence.py
@@ -122,7 +121,7 @@
 !/tests/test_reliability.py
 !/docs/创作可靠性与压测.md
 !/novel_agent/api_check.py
-!/测试模型API.cmd
+!/tools/测试模型API.cmd
 !/novel_agent/validation.py
 !/tests/test_provider.py
 !/docs/模型API.md
@@ -191,6 +190,7 @@
 !/novel_agent/demo.py
 !/novel_agent/demo.html
 !/examples/
+!/examples/README.md
 !/examples/cadence/
 !/examples/cadence/catalog.json
 !/examples/harbor/
@@ -218,3 +218,4 @@
 !/tests/test_workflow.py
 !/tests/check_browser.py
 !/tests/ui_smoke.js
+!/测试模型API.cmd
