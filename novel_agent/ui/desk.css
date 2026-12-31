@@ -1,0 +1,70 @@
+.d-area{gap:20px;grid-template-columns:minmax(0,1fr) clamp(292px,26vw,400px);overflow:auto;scrollbar-width:thin;align-items:start;padding-bottom:5px}
+.d-col{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}
+#more-tools{margin-top:6px;border-top:1px solid #ffffff1a;padding-top:9px}
+#more-tools summary{padding:9px 12px;color:#d4cde5;font-size:14px;cursor:pointer;border-radius:9px}
+#more-tools summary:hover{background:#373449}
+#more-tools .cap{margin:10px 12px 4px}
+.bottom .release{color:#faf8ff;background:#5d4b97;margin-bottom:8px}
+.release-link{color:var(--accent);text-underline-offset:4px}
+.d-simple .d-hero{padding-block:34px}
+.d-simple .d-path{display:none}
+.d-simple .d-head h3{min-width:0;overflow-wrap:anywhere}
+.d-simple .d-row small{white-space:normal;overflow-wrap:anywhere}
+.d-simple .d-head button{flex:none}
+.d-simple .d-current .d-actions{display:flex;flex-wrap:wrap}
+.d-box{background:#fff;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.d-pad{padding:19px 23px}
+.d-hero{position:relative;isolation:isolate;background:linear-gradient(112deg,#fcfbff 0%,#f3f0ff 51%,#e5dff7 105%);padding:28px 30px;overflow:hidden}
+.d-hero .cranes{max-width:40%;height:100%}
+.d-hero h2{font:700 clamp(23px,2.2vw,32px)/1.4 "Songti SC","SimSun",serif;max-width:78%;margin:16px 0 8px;overflow-wrap:anywhere;letter-spacing:.03em}
+.d-hero p,.d-preview{max-width:67%;color:#68637e;font-size:14px;line-height:1.9;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.d-actions,.d-head,.d-options,.d-stats,.d-info{display:flex;align-items:center;gap:10px}
+.d-head{justify-content:space-between}
+.d-actions{margin-top:23px;flex-wrap:wrap}
+.d-actions .primary{padding:10px 18px}
+.d-head .plain{padding:5px 0;gap:4px;font-size:13px}
+.d-path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:21px 20px 17px}
+.d-path button{display:flex;flex-direction:column;border:0;position:relative;padding:5px 0;color:var(--sub);font-weight:400;gap:8px}
+.d-path button+button:before{content:"";position:absolute;width:calc(100% - 45px);top:19px;left:0;transform:translateX(-50%);height:1px;background:#e3e0ed}
+.d-path b{width:29px;height:29px;background:#f3f2f7;border-radius:50%;display:grid;place-items:center}
+.d-path .now{color:var(--accent);font-weight:600}
+.d-path .now b{color:white;background:var(--accent);box-shadow:0 0 0 4px #f2effc}
+.d-path .past b{color:#2f7565;background:#e7f5ef}
+.d-current{border-top:1px solid var(--line);padding:17px 24px 20px}
+.d-current .d-actions{margin-top:13px}
+.d-current .primary{margin-left:auto}
+.d-preview{white-space:pre-line;max-width:none;color:var(--ink);margin:8px 0;font:16px/1.9 "Songti SC",SimSun,serif}
+.d-row,.d-task{width:100%;border-color:transparent;justify-content:flex-start;text-align:left;background:transparent}
+.d-row{gap:13px;padding:14px 8px;margin:3px 0}
+.d-row+.d-row{border-top:1px solid #f2f1f6}
+.d-row .icon,.d-task .icon{color:#928bac}
+.d-row .grow b,.d-row small,.d-latest b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.d-row b{font-weight:600;font-size:14px}
+.d-row small{margin-top:5px;font-size:13px;line-height:1.65}
+.d-icon{display:grid;place-items:center;flex:none;background:var(--purple);width:38px;height:38px;border-radius:11px}
+.d-icon .icon{color:#7957b3}
+.d-row.blue .d-icon{background:#e8f0fc}
+.d-row.blue .d-icon .icon{color:#486da8}
+.d-row.green .d-icon{background:#e2f5ed}
+.d-row.green .d-icon .icon{color:#37826d}
+.d-row.amber .d-icon{background:#fef1dc}
+.d-row.amber .d-icon .icon{color:#a46a23}
+.d-extra{margin-top:10px;padding-top:14px;border-top:1px solid var(--line)}
+.d-task{margin:4px 0;padding:9px 3px;font-size:14px}
+.d-stats{justify-content:space-around;text-align:center;gap:14px;padding:21px 0 14px}
+.d-stats b,.d-stats small{display:block}
+.d-stats b{font-size:clamp(18px,1.5vw,25px);letter-spacing:-.02em;font-weight:600;line-height:1.4}
+.d-stats small{padding-top:6px}
+.d-latest{padding:13px 15px;margin:6px 0 17px;background:#f6f4fc;border-radius:11px;overflow-wrap:anywhere}
+.d-latest .plain{padding:4px 0}
+.d-info{align-items:flex-start;font-size:13px;line-height:1.8;color:var(--sub)}
+.d-info svg{margin-top:3px}
+.d-pad .tip{line-height:1.8;padding:14px 0;font-size:13px}
+.d-options{flex-wrap:wrap;justify-content:space-between}
+.d-options .field{margin:0;max-width:100%}
+.d-text{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/2 "Songti SC",SimSun,serif}
+#d-goal{height:78px}
+#d-body{height:32vh;font:16px/1.95 "Songti SC",SimSun,serif}
+@media(max-height:970px){.cap{margin-top:19px}nav{gap:3px}nav button{padding-block:10px}.bottom{padding-top:17px}}
+@media(max-width:1160px){.d-area{gap:14px;grid-template-columns:minmax(0,1fr) 275px}.d-pad{padding:16px}.d-hero{padding:23px}.d-current{padding:14px}.d-actions{gap:6px}.d-path{padding-inline:8px}.d-row{padding-inline:0}.d-row small{font-size:12px}}
+@media(max-width:760px){.d-area{display:flex;overflow:visible}.d-col{width:100%;gap:13px}.d-hero{padding:18px}.d-hero h2,.d-hero p{max-width:100%}.d-hero .cranes{opacity:.22}.d-path{padding:12px 5px}.d-path button{font-size:12px}.d-row .grow small{white-space:normal;overflow-wrap:anywhere}.d-head h3{font-size:14px}.d-actions button{font-size:12px}.d-row .d-icon{width:33px;height:33px}.d-current .primary{margin-left:0}.d-area .d-head{flex-wrap:wrap}.d-info p{min-width:0}.d-row b{white-space:normal;overflow-wrap:anywhere}.d-current .d-actions{gap:8px}}

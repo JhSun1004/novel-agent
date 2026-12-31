@@ -1,0 +1,48 @@
+/* Short, task-based routes into the archive. */
+nav .cap{margin:13px 12px 2px;letter-spacing:.12em}
+nav button{padding:10px 11px;gap:10px;white-space:nowrap}
+nav .count{flex-shrink:0;min-width:24px;text-align:center}
+.s-home{padding:20px 24px}
+.s-home h3{margin:0 0 4px}
+.s-symbol{display:grid;place-items:center;flex:none;width:42px;height:42px;background:#f0ebff;color:#6452b1;border-radius:13px}
+.s-flex,.s-buttons,.s-bar,.s-nav,.s-group label{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.s-home small,.s-page small{font-size:13px;color:var(--sub);line-height:1.65}
+.s-buttons{margin:14px 0 10px}
+.s-page{display:flex;flex-direction:column;gap:14px;max-width:1050px;overflow:auto;scrollbar-width:thin;min-width:0}
+.s-panel{background:white;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0;overflow-wrap:anywhere}
+.s-nav{flex:none;gap:6px}
+.s-nav button{white-space:nowrap;padding:9px 16px}
+.s-pad{padding:24px 30px}
+.s-pad h2{font-size:21px;margin:0 0 8px}
+.s-pad h3{margin:20px 0 9px}
+.s-pad p,.s-step p{color:#605c73;line-height:1.8;margin:7px 0}
+.s-bar{padding:13px 30px;background:#f7f6fc;border-block:1px solid var(--line);position:sticky;top:0;z-index:1}
+.s-bar .grow{color:var(--sub);font-size:13px}
+.s-proof{padding:13px 16px;background:#f8f8fc;border-radius:10px;margin:10px 0}
+.s-proof p{margin:2px 0}
+.s-group{border-bottom:1px solid var(--line);padding:15px 0}
+.s-group:first-child{padding-top:0}
+.s-group:last-child{border-bottom:none}
+.s-group label{cursor:pointer;flex-basis:185px}
+.s-group input[type=checkbox]{accent-color:var(--accent);height:17px;width:17px;flex:none}
+.s-group blockquote{padding:12px 16px;margin:10px 0;line-height:1.8;background:#f8f8fc;border-left:3px solid #ded7f8}
+.s-group summary,.s-step summary{cursor:pointer;color:var(--sub);font-size:13px;line-height:1.8}
+.s-group details{margin:4px 0 0 27px}
+.s-step{padding:18px 0;border-top:1px solid var(--line);margin-top:15px;overflow-wrap:anywhere}
+.s-step pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.8}
+.s-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
+.s-range label,.s-range select{min-width:0;width:100%;max-width:100%}
+#s-meter{width:100%;height:16px;accent-color:var(--accent)}
+.detailbar .tabs{overflow-x:auto;min-width:0}
+.detailbar .tabs button{white-space:nowrap}
+@media(max-width:760px){
+ .s-home,.s-pad{padding:15px}
+ .s-range{grid-template-columns:minmax(0,1fr);gap:5px}
+ .s-nav{gap:3px}
+ .s-nav button{font-size:13px;padding:8px 9px}
+ .s-group details{margin:5px 0 0}
+ .s-bar{padding:10px 12px;gap:5px}
+ .s-bar button,.s-buttons button{padding:8px 10px;font-size:13px}
+ .s-page{overflow:visible}
+ .s-flex .grow{min-width:110px}
+}

@@ -1,0 +1,33 @@
+.t-assistant{padding:20px 24px}
+.t-assistant h3{display:flex;align-items:center;gap:8px;font-size:16px}
+.t-assistant h3 .icon{color:var(--accent)}
+.t-line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.t-assistant small{line-height:1.7;font-size:12px}
+.t-assistant p,.t-assistant blockquote{line-height:1.8;margin:7px 0;color:#5d586e;font-size:14px}
+#t-query{display:block;border:1px solid #ddd9ec;background:#fcfbff;width:100%;padding:11px 13px;line-height:1.7;margin:13px 0 10px;resize:vertical;font:inherit;font-size:14px;line-height:1.7;min-height:76px;border-radius:10px}
+#t-query:focus{outline:2px solid #b8ade7;border-color:transparent}
+.t-choices{justify-content:flex-start;margin-bottom:8px}
+.t-choices button{font-size:12px;padding:6px 10px}
+.t-choices .primary{margin-left:auto;font-size:13px;padding:8px 15px}
+.t-shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.t-shortcuts button.t-quick{flex-direction:column;gap:6px;padding:12px 1px;min-width:0;font-size:13px;letter-spacing:0;background:#fbfaff;border:1px solid #e6e2f6;color:#443960}
+.t-shortcuts button.t-quick .icon{color:#6750af;width:18px;height:18px}
+.t-shortcuts button.t-quick:hover{background:#ede9ff;border-color:#c1b5ef}
+.t-assistant .t-line>div{display:flex;flex-wrap:wrap}
+.t-assistant .t-line>div button{font-size:12px;padding:5px 6px}
+.t-guide p{margin:4px 0 12px}
+.t-guide details p{font-size:13px;overflow-wrap:anywhere}
+.t-guide .raw{overflow-wrap:anywhere}
+.t-assistant{container-type:inline-size}
+@container(max-width:440px){.t-shortcuts{grid-template-columns:repeat(6,minmax(0,1fr))}.t-shortcuts button.t-quick{grid-column:span 2;white-space:normal;font-size:12px}.t-shortcuts button.t-quick:nth-last-child(-n+2){grid-column:span 3;flex-direction:row}}
+.t-head,.t-step,.t-next,.t-empty{margin-top:15px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.t-assistant summary{cursor:pointer;color:#54458e;font-size:14px;padding:6px 0;font-weight:600;line-height:1.7}
+.t-proof,.t-next{padding:14px 16px;border-radius:10px;background:#f7f6fc;line-height:1.7;overflow-wrap:anywhere;margin-top:9px}
+.t-proof b{font-weight:550;margin-left:6px}
+.t-proof .t-line{margin-top:3px}
+.t-proof blockquote{border-left:3px solid #dcd4f4;padding-left:10px;white-space:pre-wrap}
+.t-proof button,.t-head button{padding:3px 5px}
+.t-next h3{font-size:15px}
+.t-next button{margin-top:9px}
+.t-old{display:block;width:100%;margin:8px 0;text-align:left;white-space:normal}
+@media(max-width:760px){.t-assistant{padding:16px}.t-choices .primary{margin-left:0}.t-choices button{padding:6px 8px}.t-proof{padding:12px}.t-line small{min-width:0}}

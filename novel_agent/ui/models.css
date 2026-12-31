@@ -1,0 +1,19 @@
+.mr-quote,.mr-rules{padding:14px 16px;background:#f6f5fd;border:1px solid #e3dff4;border-radius:12px;margin:13px 0;overflow-wrap:anywhere}
+.mr-quote strong{font-size:14px;color:#53419c}
+.mr-box small,.mr-quote small{display:block;line-height:1.65;color:#645e76;font-size:13px;overflow-wrap:anywhere}
+.mr-quote .warning,.mr-box .warning{color:#815216}
+.mr-saved{color:#246d56;background:#e8f7f1;border-radius:10px;padding:10px 14px}
+.mr-bar,.mr-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.mr-row{padding:11px 0;border-bottom:1px solid #e4e1ee;font-size:14px;overflow-wrap:anywhere}
+.mr-row .grow{flex:1 1 230px;min-width:0}
+.mr-box .mr-row>div:last-child{display:flex;gap:4px;flex-wrap:wrap}
+.mr-box .mr-row button{padding:7px 12px}
+.mr-box .field,.mr-switch .field{margin:10px 0;min-width:0;display:block}
+.mr-switch,.mr-box select,.mr-switch select{width:100%;min-width:0;max-width:100%}
+.mr-switch{flex:1 1 245px;max-width:290px}
+.mr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 15px}
+.mr-rules .w-toggle{font-weight:600;margin:0 0 6px}
+#mr-tip{font-size:13px;margin:5px 0 0}
+.mr-bar>b{max-width:100%;overflow-wrap:anywhere}
+.mr-quote .mr-row:last-of-type{margin-bottom:8px}
+@media(max-width:540px){.mr-switch{max-width:100%}.mr-quote,.mr-rules{padding:10px}.mr-row{gap:2px}}
