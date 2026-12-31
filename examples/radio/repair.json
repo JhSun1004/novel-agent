@@ -1,0 +1,42 @@
+{
+  "book": "radio-lab",
+  "notes": [
+    {
+      "id": "silent",
+      "doc": "air-2",
+      "layer": "fact",
+      "text": "方禾关掉话筒，没有在这时播出通知。",
+      "quote": "关上话筒，收起了改在西楼接人的通知",
+      "needs": []
+    },
+    {
+      "id": "held",
+      "doc": "air-2",
+      "layer": "reader",
+      "text": "这次通知被方禾收了起来。",
+      "quote": "方禾关上话筒",
+      "needs": [
+        "silent"
+      ]
+    },
+    {
+      "id": "doubt",
+      "doc": "air-3",
+      "layer": "character",
+      "who": "方禾",
+      "text": "方禾知道自己刚才没播通知，却听见阿棠说是从广播得知。消息来源待查。",
+      "quote": "“听广播才知道换了地方。”",
+      "needs": [
+        "silent"
+      ]
+    },
+    {
+      "id": "ride",
+      "doc": "air-4",
+      "layer": "fact",
+      "text": "方禾仍让阿棠去西楼等车。她为什么没有追问，正文尚未交代。",
+      "quote": "方禾听他报对了接人地点",
+      "needs": []
+    }
+  ]
+}

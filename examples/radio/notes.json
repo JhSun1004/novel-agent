@@ -1,0 +1,123 @@
+{
+  "book": "radio-lab",
+  "notes": [
+    {
+      "id": "names",
+      "doc": "air-1",
+      "layer": "fact",
+      "text": "老严和严老师是同一人。",
+      "quote": "电话簿上却只有一个“老严”",
+      "needs": []
+    },
+    {
+      "id": "power",
+      "doc": "air-1",
+      "layer": "fact",
+      "text": "电台刚更换了备用电池。",
+      "quote": "备用电池今天刚换过",
+      "needs": []
+    },
+    {
+      "id": "battery",
+      "doc": "air-1",
+      "layer": "reader",
+      "text": "备用电池已经换过。",
+      "quote": "方禾核过检修单",
+      "needs": []
+    },
+    {
+      "id": "check",
+      "doc": "air-1",
+      "layer": "character",
+      "who": "方禾",
+      "text": "已亲自核实备用电池换新。",
+      "quote": "方禾核过检修单",
+      "needs": []
+    },
+    {
+      "id": "broadcast",
+      "doc": "air-2",
+      "layer": "fact",
+      "text": "接人地点改到西楼的消息已公开播出。",
+      "quote": "打开话筒，播出了改在西楼接人的通知",
+      "needs": []
+    },
+    {
+      "id": "heard",
+      "doc": "air-2",
+      "layer": "reader",
+      "text": "听众可以从广播获知新地点。",
+      "quote": "方禾打开话筒",
+      "needs": [
+        "broadcast"
+      ]
+    },
+    {
+      "id": "light",
+      "doc": "air-2",
+      "layer": "reader",
+      "text": "西楼当时只有一盏灯亮着。",
+      "quote": "对面的西楼只亮着一盏灯",
+      "needs": []
+    },
+    {
+      "id": "caller",
+      "doc": "air-3",
+      "layer": "character",
+      "who": "方禾",
+      "text": "方禾相信阿棠从广播得知了西楼。",
+      "quote": "“听广播才知道换了地方。”",
+      "needs": [
+        "broadcast"
+      ]
+    },
+    {
+      "id": "claim",
+      "doc": "air-3",
+      "layer": "reader",
+      "text": "阿棠自称听过通知，说出了西楼。",
+      "quote": "打来电话的阿棠说",
+      "needs": []
+    },
+    {
+      "id": "leave",
+      "doc": "air-3",
+      "layer": "fact",
+      "text": "请假的是值夜班的严老师。",
+      "quote": "老严在电话里请了假",
+      "needs": [
+        "names"
+      ]
+    },
+    {
+      "id": "permission",
+      "doc": "air-4",
+      "layer": "fact",
+      "text": "阿棠报出的广播内容让方禾放心，方禾让他去西楼候车。",
+      "quote": "就让他去西楼等车",
+      "needs": [
+        "caller"
+      ]
+    },
+    {
+      "id": "outage",
+      "doc": "air-4",
+      "layer": "reader",
+      "text": "停电后发射机又运转了半小时。",
+      "quote": "备用电池让发射机又撑了半小时",
+      "needs": [
+        "battery"
+      ]
+    },
+    {
+      "id": "tape",
+      "doc": "idea-5",
+      "layer": "plan",
+      "text": "下一场让阿棠以普通听众的身份进楼。",
+      "quote": "让阿棠凭听众身份进门",
+      "needs": [
+        "permission"
+      ]
+    }
+  ]
+}
