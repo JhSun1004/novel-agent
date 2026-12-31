@@ -1,0 +1,10 @@
+{
+  "book": "末班渡船",
+  "chapters": [
+    {"id":"pier","title":"雨停之前","kind":"final","body":"渡口的钟慢了七分钟。\n顾遥把蓝色票根交给陈舟。\n顾遥以为末班船已经开走了。"},
+    {"id":"window","title":"寄存处","kind":"final","body":"陈舟凭蓝色票根取出铜钥匙。\n隔壁窗口早就关了灯。"},
+    {"id":"idea","title":"另一种可能","kind":"outline","body":"陈舟把铜钥匙交给陌生人。"},
+    {"id":"lighthouse","title":"追光","kind":"final","body":"陈舟用铜钥匙打开灯塔的铁门。\n方槿回到渡口。\n方槿听说海上有雾。"},
+    {"id":"scratch","title":"试写","kind":"draft","body":"方槿捡到了第二张蓝色票根。"}
+  ]
+}
