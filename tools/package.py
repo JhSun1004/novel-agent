@@ -79,10 +79,14 @@ def add_runtime(app):
     compiler=Path(os.environ["SystemRoot"])/"Microsoft.NET/Framework64/v4.0.30319/csc.exe"
     subprocess.run([str(compiler),"/nologo","/target:winexe","/optimize+","/debug-","/utf8output","/codepage:65001",
                     "/reference:System.Windows.Forms.dll","/out:Novel Agent.exe",str(Path("tools")/"Launcher.cs")],cwd=app,check=True)
-    for cmd,module in (("启动工作台.cmd","launcher"),("测试模型API.cmd","api_check")):
-        (app/cmd).write_text('@echo off\nsetlocal\ncd /d "%~dp0"\nset TCL_LIBRARY=\nset TK_LIBRARY=\nset TCLLIBPATH=\n'
-                            +'"%~dp0runtime\\python.exe" -I -B -S -X utf8 -m novel_agent.'+module+
-                            '\nif errorlevel 1 pause\n',encoding="ascii")
+    for cmd,module in (("启动工作台.cmd","launcher"),("tools/测试模型API.cmd","api_check")):
+        script=app/cmd
+        home=os.path.relpath(app,script.parent)
+        script.write_text(
+            f'@echo off\nsetlocal\ncd /d "%~dp0{home}" || exit /b 1\n'
+            'set TCL_LIBRARY=\nset TK_LIBRARY=\nset TCLLIBPATH=\n'
+            f'"runtime\\python.exe" -I -B -S -X utf8 -m novel_agent.{module}\n'
+            'if errorlevel 1 pause\n',encoding="ascii")
 
 
 def build(output,windows,repository=None):
