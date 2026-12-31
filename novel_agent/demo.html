@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>零点来电 · Novel Agent 离线演示</title>
+<style>
+:root{--bg:#f4f3ee;--paper:#fffefa;--ink:#182f30;--muted:#546765;--rule:#d9ded6;--accent:#11675c;--soft:#e4f0e9;--alert:#a34426;--peach:#faece4}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main,header>div{width:min(1180px,93%);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--rule)}
+header>div,.head,.row,.step,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header>div{height:62px}.brand{font-weight:750;letter-spacing:.025em;font-size:17px}.brand svg{color:var(--accent)}
+small,.tag,.muted{font-size:13px;color:var(--muted)}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(32px,4vw,46px)/1.25 Georgia,"Songti SC",SimSun,serif;letter-spacing:.06em}
+h2{font-size:18px}h3{font-size:16px}p{overflow-wrap:anywhere}
+button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--rule);background:var(--paper);border-radius:8px}
+button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e2a548;outline-offset:3px}
+.lead{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:26px 0 22px}
+.lead p{margin-top:6px;color:var(--muted)}.lead svg{width:236px;max-width:25%;color:var(--accent)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 19px}
+nav button{padding:13px 15px;text-align:left;display:flex;align-items:center;gap:13px;font-weight:600}
+nav button span{font:14px Georgia,serif;opacity:.78}
+nav button[aria-pressed=true]{background:#17473f;color:white;border-color:#17473f}
+.grid{display:grid;grid-template-columns:1fr 1.09fr;gap:18px;align-items:start}
+article,section{background:var(--paper);border-radius:14px;border:1px solid var(--rule);padding:21px 24px;min-width:0}
+.left{display:grid;gap:18px;min-width:0}
+.head{margin-bottom:15px;flex-wrap:wrap}
+.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:700;color:var(--accent)}
+.tag{padding:3px 10px;border-radius:30px;background:var(--soft);color:var(--accent);white-space:nowrap}
+.warn{color:var(--alert);background:var(--peach)}
+.passage{font:17px/1.85 Georgia,"Songti SC",SimSun,serif;padding:14px 17px;border-left:3px solid #88a99b;background:#f6f6f0;margin:10px 0}
+.passage .muted{display:block;font:12px/1.6 system-ui,sans-serif;margin-bottom:5px}
+del{color:var(--alert);background:var(--peach)}ins{color:var(--accent);background:var(--soft);font-weight:bold;text-decoration:none}
+#note{font-size:14px;color:var(--muted);margin-top:13px}
+#consequence{border-top:1px solid var(--rule);margin-top:15px;padding-top:12px;font-size:14px}
+#consequence b{color:var(--accent);display:block}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chips button,select{font-size:13px;padding:5px 11px}
+.chips button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:#b2cdc1;font-weight:700}
+#brief{padding-left:0;list-style:none;margin:10px 0 3px;font-size:14px}
+#brief li{display:flex;align-items:baseline;gap:10px;padding:5px 0}
+#brief li small{white-space:nowrap;font:13px/1.5 ui-monospace,monospace;color:var(--accent)}
+.summary{color:var(--muted);font-size:14px;margin-bottom:12px}
+#records{max-height:595px;overflow:auto;margin-top:12px;padding-right:5px}
+details{border-top:1px solid var(--rule);padding:12px 0}
+summary{display:flex;align-items:flex-start;gap:12px;list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary>div{flex:1}summary .tag{font-size:12px;margin-top:2px}
+summary b{font-weight:550;font-size:14px;display:block}summary small{display:block;margin-top:2px}
+summary::after{content:'＋';color:var(--muted)}details[open] summary::after{content:'－'}
+details>div{font-size:13px;background:#f7f6f1;color:var(--muted);padding:10px 13px;margin-top:9px;border-radius:6px}
+details>div p+p{margin-top:5px}
+footer{display:flex;justify-content:space-between;gap:15px;margin:17px 0 25px;font-size:13px;color:var(--muted)}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.lead svg{display:none}nav{grid-template-columns:1fr 1fr;gap:7px}nav button{font-size:14px;padding:10px;gap:9px}section,article{padding:16px}footer{display:block}.row{flex-wrap:wrap}#records{max-height:none}.lead{margin-top:18px}.brand{font-size:15px}.intro{display:none}}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><svg width="29" height="32" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7v18m6-22v19m6-13v19m6-22v16m6-11v14"/></svg>Novel Agent <small class="intro">长篇小说协作助手</small></div><span class="tag">离线演示 · 0.1</span></div></header>
+<main>
+<div class="lead"><div><h1>零点来电</h1><p>一条没播出的通知，怎么被听众听到了？切换四个阶段，跟着编辑复查这通电话。</p></div>
+<svg viewBox="0 0 250 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 34h10m5-5v10m6-14v18m6-12v6m6-19v32m6-38v44m6-33v22m6-17v12m6-32v52m6-42v32m6-20v8m6-11v14m6-23v32m6-23v14m6-8v2m6-6v10m6-17v24m6-30v36m6-49v62m6-46v30m6-41v52m6-43v34m6-23v12m6-16v20m6-27v34m6-44v54m6-37v20m6-13v6m6-17v28m6-20v12m6-16v20m6-26v32m6-21v10m6-8v6m6-11v16m6-13v10m6-7v4m6-2h15"/></svg></div>
+<nav id="stages" aria-label="演示阶段"></nav>
+<div class="grid">
+<div class="left">
+<article aria-live="polite"><div class="head"><h2 id="title"></h2><span class="eyebrow" id="chapter"></span></div>
+<div id="scene"></div><p id="note"></p><div id="consequence"></div>
+</article>
+<section><div class="head"><h2>下一场可以用什么？</h2><select id="cutoff" aria-label="阅读断点"></select></div>
+<div class="chips" id="view" aria-label="查看视角"></div><ul id="brief" aria-live="polite"></ul>
+<small>仅列所选视角已采纳且仍有依据的内容。断点包含本章。</small></section>
+</div>
+<section><div class="head"><h2>复核清单</h2><span id="number" class="tag warn"></span></div>
+<p class="summary" id="summary"></p><div id="filter" class="chips"></div><div id="records"></div></section>
+</div>
+<footer><span>独立虚构案例 · 记录与依赖由人工预置，复核结果由本地程序计算。</span><span>切换视角仅用于演示，页面内含全部视角的样例数据。</span></footer>
+</main>
+<script>
+"use strict";
+const demo=/*__SCENE_DATA__*/null;
+const el=id=>document.getElementById(id);
+if(!demo){document.querySelector("main").textContent="在项目目录运行 python -m novel_agent demo --html radio.html 生成完整的离线演示。"}
+else {
+const stageNames=["读初版","纠正人物","改动旧章","重新举证"];
+const names={ready:"可用",check:"待核",corrected:"已裁定",retired:"已归档"};
+const layers={fact:"正文事实",character:"人物认知",reader:"读者认知",plan:"未定方案"};
+const steps=[
+["从一张值班表开始","第一章","电话簿和夜班表里的人姓氏相同。初版档案故意把两人合并，试试下一步纠正这条误读。","核查身份","同姓可以是一条线索。仅凭这句话，人物身份还缺少证据。"],
+["同姓的两个人","作者裁定","原句保留。裁定只进入作者的材料，另一条借用旧身份判断的记录也要复核。","查找后文","老严打电话请假，并不能直接说明主持人请了假。"],
+["通知还播出了吗？","第二章","第三章的电话一字未改。阿棠确实说过这句话，但他通过广播得知消息的依据已经消失。","给作者的选择","可以补写另一条消息来源，也可以保留原话。若他在说谎，方禾为什么仍让他去西楼？"],
+["留下真正的悬念","第三至四章","为修订稿登记新证据，归档已复核的旧判断。先保留阿棠自称听过广播这件事，暂不判定他从哪里得知。","还差一个决定","下一场提纲仍借用了原先的听众身份。可以让方禾在门口请阿棠复述通知的末句。"]
+];
+let index=2,view="character:方禾",cutoff="air-4",filter="focus";
+function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function toggle(parent,text,selected,change){const b=node("button",text);b.setAttribute("aria-pressed",String(selected));b.onclick=change;el(parent).append(b);return b}
+function stage(){return demo.stages[index]}
+function passage(label,body,tag="span"){const d=node("div",undefined,"passage");d.append(node("small",label,"muted"),node(tag,body));el("scene").append(d)}
+function scene(){
+ const [title,ch,explain,sub,suggestion]=steps[index]; el("title").textContent=title;el("chapter").textContent=ch;el("scene").replaceChildren();
+ const line=(s,id,i=0)=>demo.stages[s].docs[id].body.split("\n")[i];
+ if(index<2){passage("第一章 · 值班簿",line(0,"air-1"));passage(index?"作者确认":"初版记录 · 含误读",index?stage().rulings[0].replacement:stage().notes.names.text,index?"ins":"span")}
+ if(index===2){passage("原稿",line(0,"air-2",1),"del");passage("修订稿",line(2,"air-2",1),"ins");passage("第三章 · 来电",line(2,"air-3"))}
+ if(index===3){passage("第三章 · 来电",line(3,"air-3"));passage("第四章 · 门外",line(3,"air-4"))}
+ el("note").textContent=explain;el("consequence").replaceChildren(node("b",sub),node("p",suggestion))
+}
+function perspective(){
+ el("view").replaceChildren();for(const [k,v] of Object.entries(demo.views))toggle("view",v,view===k,()=>{view=k;perspective()});
+ const b=stage().briefs[cutoff][view];const out=el("brief");out.replaceChildren();
+ for(const r of b.records){const li=node("li");li.append(node("small","0"+r.pos),node("span",r.text));out.append(li)}
+ for(const r of b.author_only||[]){const li=node("li");li.append(node("small","裁定"),node("span",r.ruling));out.append(li)}
+ if(!out.children.length)out.append(node("li","此处还没有可用记录。"))
+}
+function review(){
+ const rows=Object.values(stage().notes);const pending=rows.filter(n=>n.state==="check");const selected=[["names","leave"],["names","leave"],demo.impact,[...demo.new,"tape"]][index];
+ el("number").textContent="待核 "+pending.length+" 条";el("number").className=pending.length?"tag warn":"tag";
+ el("summary").textContent=["初版含一处有意保留的误判。展开记录查看依据。","旧判断已退出写作材料，依赖它的请假记录仍待核。","本轮新增 "+demo.impact.length+" 条待核，另有 1 条身份问题来自上一步。","旧记录仍可追溯。下一场提纲暂时不进入写作材料。"][index];
+ const lists={focus:rows.filter(n=>selected.includes(n.id)),check:pending,all:rows};
+ el("filter").replaceChildren();
+ for(const [k,v] of Object.entries({focus:"本轮重点",check:"全部待核",all:"全部记录"}))toggle("filter",v+" "+lists[k].length,filter===k,()=>{filter=k;review()});
+ const dest=el("records");dest.replaceChildren();
+ lists[filter].forEach((n,j)=>{
+ const d=node("details");d.open=j===0;
+ const s=node("summary");const main=node("div");const info=node("div");
+ main.append(node("b",n.text),node("small",stage().docs[n.doc].title+" · "+(n.who||layers[n.layer])));
+ s.append(node("span",names[n.state],"tag "+(n.state==="check"?"warn":"")),main);
+ info.append(node("p","登记引文　「"+n.quote+"」"));
+ if(n.reasons.length)info.append(node("p","复核原因　"+n.reasons.join("，")));
+ for(const id of n.needs)info.append(node("p","依赖判断　"+stage().notes[id].text+"（"+names[stage().notes[id].state]+"）"));
+ if(n.state==="corrected")info.append(node("p","裁定　"+stage().rulings[0].replacement));
+ d.append(s,info);dest.append(d)
+ });
+ if(!lists[filter].length)dest.append(node("p","当前没有待核记录。","muted"));
+ dest.scrollTop=0
+}
+function paint(){el("stages").replaceChildren();stageNames.forEach((t,i)=>{const b=toggle("stages",t,index===i,()=>{index=i;filter="focus";paint()});b.prepend(node("span","0"+(i+1)))});scene();perspective();review()}
+for(const k of Object.keys(stage().briefs)){const o=node("option","读至 · "+stage().docs[k].title);o.value=k;el("cutoff").append(o)}
+el("cutoff").value=cutoff;el("cutoff").onchange=e=>{cutoff=e.target.value;perspective()};paint()
+}
+</script>
+</body></html>
