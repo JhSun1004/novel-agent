@@ -151,6 +151,8 @@ class StudioTests(unittest.TestCase):
             try:
                 for url in ("/","/studio.js","/studio.css","/art.js","/writer.js","/writer.css","/creator.js",
                             "/creator.css","/planning.js","/planning.css","/voice.js","/voice.css",
+                            "/editions.js","/editions.css",
+                            "/learning.js","/learning.css",
                             "/editor.js","/editor.css","/desk.js","/desk.css",
                             "/workshop.js","/workshop.css","/paragraphs.js","/intake.js","/intake.css"):
                     status,body,h=send("GET",url)

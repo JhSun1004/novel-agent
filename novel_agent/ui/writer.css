@@ -25,7 +25,7 @@
 .composer textarea{border:0;resize:vertical;background:transparent;outline:none;padding:15px 17px;min-height:70px;height:clamp(85px,11vh,140px);max-height:32vh}
 .composer-tools,.modelbar,.settings-title,.material-title,.write-hint,.reply-ops,.stale,.port,.save-fields{display:flex;align-items:center;gap:10px}
 .composer-tools,.material-title,.stale{justify-content:space-between}
-.composer-tools{padding:10px 13px 12px 17px}
+.composer-tools{padding:10px 13px 12px 17px;flex-wrap:wrap}
 .composer-tools button,.stale button{flex:none}
 .composer-tools .plain{padding:6px}
 .composer-tools small{margin-right:auto}

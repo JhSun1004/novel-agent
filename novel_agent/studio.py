@@ -7,7 +7,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import dossier, entities, planning, voice, workflow
+from . import dossier, entities, learning, planning, voice, workflow
 from .archive import archive
 from .creator import Creator
 from .editor import Editor
@@ -26,6 +26,8 @@ ASSETS = {"/": ("index.html", "text/html"), "/studio.js": ("studio.js", "text/ja
           "/creator.js": ("creator.js", "text/javascript"), "/creator.css": ("creator.css", "text/css"),
           "/planning.js": ("planning.js", "text/javascript"), "/planning.css": ("planning.css", "text/css"),
           "/voice.js": ("voice.js", "text/javascript"), "/voice.css": ("voice.css", "text/css"),
+          "/editions.js": ("editions.js", "text/javascript"), "/editions.css": ("editions.css", "text/css"),
+          "/learning.js": ("learning.js", "text/javascript"), "/learning.css": ("learning.css", "text/css"),
           "/editor.js": ("editor.js", "text/javascript"), "/editor.css": ("editor.css", "text/css"),
           "/desk.js": ("desk.js", "text/javascript"), "/desk.css": ("desk.css", "text/css"),
           "/paragraphs.js": ("paragraphs.js", "text/javascript"),
@@ -66,7 +68,7 @@ def seed(path):
 
 def revision(db):
     return digest(json.dumps([db.version(), entities.journal(db.db), planning.version(db.db),voice.version(db.db),
-                              workflow.version(db.db), manuscripts.links(db.db)],
+                              workflow.version(db.db), manuscripts.links(db.db), learning.version(db.db)],
                              ensure_ascii=False, sort_keys=True))
 
 
@@ -148,6 +150,8 @@ def run_change(db, action, apply, files=None):
     """Outer write lock covers the version comparison and every nested ledger operation."""
     require(isinstance(action, dict), "操作格式无效")
     op = action.get("op")
+    if op in ("study-add","study-remove"):
+        return learning.change(db,action)
     if op in ("desk-create","desk-save","desk-final"):
         return workflow.change(db,action,ingest)
     if op in ("voice-save","voice-archive"):
@@ -297,6 +301,11 @@ class Studio:
                 return source(db, payload.get("id"))
             if isinstance(route,str) and route.startswith("desk-"):
                 return workflow.query(db,payload)
+            if route == "study-board":
+                return learning.review(db)
+            if route == "voice-diff":
+                from . import editions
+                return editions.compare(db, payload)
             if route in ("voice-get","voice-source","voice-compare"):
                 return voice.read(db,payload,self.demo)
             if route == "story-board":

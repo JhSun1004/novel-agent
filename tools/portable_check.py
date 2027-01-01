@@ -33,6 +33,17 @@ def main():
         with make_server(db) as server:
             server.studio.source=manuscripts.Folder(Path(tmp))
             version=server.studio.request(dict(route="state"))["version"]
+            diff=server.studio.request(dict(route="voice-diff",version=version,
+                                            draft=dict(text="显然雨停了。"),final=dict(text="雨停了。")))
+            assert diff["changes"][0]["ideas"][0]["title"]=="减少解释"
+            assert server.studio.request(dict(route="state"))["version"]==version
+            for subject in ("雨停了","风起了","灯亮了"):
+                action=dict(op="study-add",scene="通用",draft=dict(text="显然"+subject),final=dict(text=subject))
+                preview=server.studio.request(dict(route="preview",version=version,action=action))
+                server.studio.request(dict(route="apply",version=version,action=action,ticket=preview["ticket"]))
+                version=server.studio.request(dict(route="state"))["version"]
+            result=server.studio.request(dict(route="study-board",version=version))
+            assert result["trends"][0]["status"]=="ready" and result["trends"][0]["card"] is None
             scan=server.studio.request(dict(route="source-scan",version=version))
             assert len(scan["rows"])==1 and scan["rows"][0]["status"]=="add"
             single=Path(tmp)/"长篇.txt"

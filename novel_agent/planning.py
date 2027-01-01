@@ -4,6 +4,7 @@ import re
 import secrets
 from collections import Counter
 
+from . import learning
 from .ledger import digest, ident, label, require
 
 KINDS = {"thread":"伏笔", "growth":"人物成长", "rhythm":"章节节奏", "promise":"长期约定", "style":"写作偏好"}
@@ -12,6 +13,7 @@ MOVES = {"plant":"埋设", "build":"推进", "turn":"转折", "peak":"高潮", "
 SCHEMA = """CREATE TABLE IF NOT EXISTS story_log (
     seq INTEGER PRIMARY KEY, card TEXT NOT NULL, body TEXT NOT NULL, created TEXT DEFAULT CURRENT_TIMESTAMP)"""
 RULE = ("memory 是作者选择采用的创作偏好和后续规划。target 为拟写的正文章序。"
+        "写作偏好只在作者标注的适用场景中参考，优先满足本次具体要求。"
         "不要把计划视作正文事实、读者信息或角色认知。不得仅凭偏好或规划判断正文冲突。"
         "逾期节点可能已写但尚未登记，需要核对。规划与有效事实矛盾时保留事实，指出待调整处。")
 ROADMAP = (
@@ -55,7 +57,7 @@ def string(value, limit):
 
 def clean(fields, candidate=False):
     allowed = {"kind","title","body","beats"}
-    require(isinstance(fields,dict) and set(fields) <= (allowed if candidate else allowed | {"anchor","source","entity"}),
+    require(isinstance(fields,dict) and set(fields) <= (allowed if candidate else allowed | {"anchor","source","entity","sample","study"}),
             "规划只能包含指定字段")
     kind = fields.get("kind")
     require(isinstance(kind,str) and kind in (ARCS if candidate else KINDS), "规划类别无效")
@@ -80,6 +82,12 @@ def clean(fields, candidate=False):
         prev = num
     for k in ("anchor","source","entity"):
         row[k] = None if fields.get(k) is None else ident(fields[k])
+    if fields.get("sample") is not None:
+        require(kind == "style", "只有写作偏好可以关联参考定稿")
+        row["sample"] = ident(fields["sample"])
+    if fields.get("study") is not None:
+        require(kind == "style" and "sample" not in row, "风格学习只能关联独立的写作偏好")
+        row["study"] = ident(fields["study"])
     return row
 
 
@@ -97,6 +105,7 @@ class Board:
     def __init__(self, ledger):
         from . import entities
         self.ledger = ledger
+        self.catalog = None
         self.docs = {k:d for k,d in ledger.docs().items() if d["kind"]=="final"}
         self.num = {k:i for i,k in enumerate(self.docs,1)}
         self.notes = ledger.report()["notes"]
@@ -107,6 +116,16 @@ class Board:
         anchor, owner = row["anchor"], row["entity"]
         require(anchor is None or anchor in self.docs, "起用章已失效，请重新选择正文")
         pins = dict(start=self.num.get(anchor,0),facts={})
+        if row.get("study"):
+            if self.catalog is None:
+                docs = learning.documents(self.ledger)
+                self.catalog = learning.trends(learning.read_pairs(self.ledger.db, docs))
+            prior = row.get("pins",{}).get("study")
+            pins["study"] = learning.pin(self.catalog, row["study"], prior)
+        sample = row.get("sample")
+        if sample:
+            require(sample in self.docs, "参考定稿已移除，请解除关联或重新对照")
+            pins["sample"] = dict(chapter=self.num[sample], stamp=self.docs[sample]["digest"])
         if owner:
             card = self.index["cards"].get(owner)
             require(card and (row["kind"]!="growth" or card["kind"]=="person"), "关联身份无效，成长线只能关联人物")
@@ -131,7 +150,8 @@ class Board:
             bound = [(mid,self.index["mentions"][mid]["entity"]) for mid in refs]
             pins["facts"][key] = dict(chapter=pos,doc=n["doc"],text=n["text"],
                 stamp=digest(json.dumps([d["digest"],n["text"],bound],sort_keys=True)))
-        pins["through"] = max(last,pins["start"],pins.get("first",0))
+        pins["through"] = max(last,pins["start"],pins.get("first",0),self.num.get(sample,0),
+                              pins.get("study",{}).get("through",0))
         return pins
 
     def evaluate(self,row):
@@ -186,6 +206,9 @@ class Board:
             body["archived"] = True
         else:
             body = clean(action.get("fields"))
+            if body.get("study"):
+                other = learning.active_links(self.ledger).get(body["study"])
+                require(not other or other["id"] == key, "此建议已有写作偏好，请编辑已有记录")
             body.update(archived=False,pins=self.pin(body))
         db = self.ledger.db
         db.execute(SCHEMA)

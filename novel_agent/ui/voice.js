@@ -7,7 +7,7 @@ const voiceUI=(()=>{
  const finalDocs=()=>data.chapters.filter(d=>d.kind==='final'&&d.size>0);
  const demo=()=>profile?.id==='example';
  const tag=p=>p.state==='ready'?label('可使用','ready'):p.state==='check'?label('需重新分析','check'):label('已归档');
- const toolbar=()=>btn('v-new','新建文风档案','','primary','add');
+ const toolbar=()=>btn('v-editions','定稿对照','','','docs')+btn('v-study','风格学习','','','layers')+btn('v-new','新建文风档案','','primary','add');
  let profile=null,key='',edit=null,clip='',lastReport=null;
  function options(s,prefix){
    if(!s.at||s.view!=='author'||(!s.style&&!data.voices.length))return '';
@@ -207,6 +207,8 @@ const voiceUI=(()=>{
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
  }
  async function act(action,id){
+   if(action.startsWith('v-study'))return studyUI.act(action,id);
+   if(action.startsWith('v-editions'))return editionUI.act(action,id);
    switch(action){
     case 'v-new':openEdit();break;
     case 'v-edit':openEdit(true);break;
