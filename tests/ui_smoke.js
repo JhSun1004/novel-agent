@@ -22,7 +22,9 @@
     assert(document.documentElement.scrollWidth<=innerWidth+1,'page overflow '+page);
   }
   function set(sel,text,event='change'){
-    const el=find(sel);el.value=text;el.dispatchEvent(new Event(event,{bubbles:true}));
+    const el=find(sel);
+    assert(el,'missing input '+sel+' '+(find('.err')?.textContent||find('dialog .body')?.textContent.slice(-100)||find('#notice')?.textContent||''));
+    el.value=text;el.dispatchEvent(new Event(event,{bubbles:true}));
   }
   try{
     if(document.body.dataset.mode==='organize'){
@@ -261,6 +263,11 @@
     assert(document.documentElement.scrollWidth<=innerWidth+1,'writer overflow');
     await press('[data-act=w-preview]');
     assert(!find('[data-act=w-send]') && find('.request-body').textContent.includes('底片'),'preview without model');
+    let copiedTask='';
+    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{copiedTask=t}}});
+    await press('[data-act=w-copy-codex]');
+    delete navigator.clipboard;
+    assert(copiedTask.includes('底片')&&copiedTask.includes('本次要求')&&!copiedTask.includes('browser-test-placeholder'),'copy bounded Codex task without model or credential');
     await press('dialog [data-act=close]');
     await press('[data-act=w-config]');
     set('#w-service','api');
@@ -506,6 +513,63 @@
     assert(find('#results').textContent.includes('读者看到了两张访客证。'),'reader candidate');
     await nav('voice');
     assert(find('.v-hero h2').textContent.includes('夜班来信')&&find('.v-chart svg'),'standalone style example');
+    await press('[data-act=v-editions]');
+    const versionBefore=data.version;
+    set('#ed-draft-text','显然，<em>桥下</em>没有人。','input');
+    set('#ed-final-text','“谁在那儿？”','input');
+    await press('[data-act=v-editions-run]');
+    assert(find('.ed-card mark')&&!find('.ed-card em')&&find('.ed-label').textContent.includes('否定用词'),'compare safely');
+    assert(find('dialog').scrollWidth<=find('dialog').clientWidth+1,'edition dialog width');
+    set('#ed-final','drawer');
+    assert(!find('.ed-card')&&find('#ed-final-text').hidden,'invalidate changed comparison');
+    await press('[data-act=v-editions-run]');
+    await press('[data-act=v-editions-idea]');
+    assert(find('#ed-rule').value.includes('显然'),'editable preference from change');
+    set('#ed-scene','谈判陷入僵局时','input');
+    await press('[data-act=v-editions-note]');
+    assert(find('#p-kind').value==='style'&&find('#p-body').value.includes('谈判')&&find('#p-sample').checked,'linked author preference');
+    await press('[data-act=p-save]');
+    assert(data.version===versionBefore&&find('dialog').textContent.includes('参考定稿'),'confirmation before memory');
+    await press('[data-act=apply]');
+    assert(data.version!==versionBefore&&find('.p-card')&&document.body.textContent.includes('减少解释'),'saved as style');
+    await nav('voice');
+    await press('[data-act=v-study]');
+    assert(find('.st-start')&&!find('.st-trend'),'start with no learned samples');
+    for(const person of ['轮值员','检票员','调度员']){
+      await press('dialog [data-act=v-editions]');
+      const oldVersion=data.version;
+      set('#ed-draft-text','显然，'+person+'知道了。','input');
+      set('#ed-final-text',person+'知道了。','input');
+      await press('[data-act=v-editions-run]');
+      set('#st-scene','夜班','input');
+      await press('[data-act=v-study-preview]');
+      assert(data.version===oldVersion&&find('#st-preview').textContent.includes('解释用语'),'preview only');
+      if(person==='轮值员'){
+        set('#st-scene','别的场景','input');
+        assert(!find('[data-act=v-study-add]'),'invalidate changed scene');
+        set('#st-scene','夜班','input');
+        await press('[data-act=v-study-preview]');
+      }
+      await press('[data-act=v-study-add]');
+      assert(find('#st-board')&&!find('#ed-work')&&!find('#st-board').textContent.includes(person),'aggregate without prose');
+      assert(find('dialog').scrollWidth<=find('dialog').clientWidth+1,'style study width');
+      assert(!!find('[data-act=v-study-use]')===(person==='调度员'),'minimum three independent pairs');
+    }
+    set('#st-filter','夜班');
+    assert(document.querySelectorAll('.st-trend li').length===3,'show sources for learned pattern');
+    await press('[data-act=v-study-use]');
+    assert(find('#p-body').value.includes('夜班')&&find('#p-study').checked,'editable scoped preference');
+    await press('[data-act=p-save]');
+    assert(find('dialog').textContent.includes('3 份依据'),'review linked evidence');
+    await press('[data-act=apply]');
+    await nav('voice');await press('[data-act=v-study]');
+    assert(find('[data-act=v-study-use]').textContent.includes('已有'),'linked preference');
+    find('.st-samples').open=true;
+    await press('[data-act=v-study-remove]');
+    assert(find('dialog').textContent.includes('暂停引用'),'warn before removing evidence');
+    await press('[data-act=v-study-drop]');
+    assert(!find('[data-act=v-study-use]')&&find('.st-trend.collect'),'recalculate after removal');
+    await press('dialog [data-act=close]');
     await press('.v-source');
     assert(find('dialog blockquote'),'inspect sample');
     await press('dialog [data-act=close]');
@@ -535,6 +599,20 @@
     await press('[data-act=w-send]');
     assert(find('.v-feedback')?.textContent.includes('偏差'),'draft report');
     assert(find('.prose')?.textContent.includes('文学审读'),'writer prose');
+    const draftAnswer=find('.answer-body').textContent;
+    await press('[data-act=w-editions]');
+    assert(draftAnswer&&find('#ed-draft-text').value===draftAnswer&&!find('#ed-work em'),'writer reply to compare');
+    await press('dialog [data-act=close]');
+    await press('[data-act=w-paste]');
+    set('#w-pasted','门上挂着两把锁。','input');
+    await press('[data-act=w-paste-compare]');
+    assert(find('#ed-draft-text').value==='门上挂着两把锁。','external draft to compare');
+    await press('dialog [data-act=close]');
+    await press('[data-act=w-paste]');
+    set('#w-pasted','第三把锁。','input');
+    await press('[data-act=w-paste-save]');
+    assert(find('#w-type').value==='draft'&&find('#w-body').value==='第三把锁。','external text only a candidate draft');
+    await press('dialog [data-act=close]');
     set('#w-input','接着试写','input');
     await press('[data-act=w-agent]');
     assert(find('#c-style').value===profile,'agent style handoff');
