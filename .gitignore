@@ -140,6 +140,7 @@
 !/docs/editor-preview.png
 !/docs/完整创作流程.md
 !/docs/desk-preview.png
+!/docs/style-study.png
 !/docs/writing-preview.png
 !/docs/产品设计.md
 !/docs/数据与接口.md
@@ -160,6 +161,8 @@
 !/novel_agent/creator_example.py
 !/novel_agent/planning.py
 !/novel_agent/voice.py
+!/novel_agent/editions.py
+!/novel_agent/learning.py
 !/novel_agent/editor.py
 !/novel_agent/workflow.py
 !/novel_agent/edit_checks.py
@@ -175,6 +178,10 @@
 !/novel_agent/ui/planning.css
 !/novel_agent/ui/voice.js
 !/novel_agent/ui/voice.css
+!/novel_agent/ui/editions.js
+!/novel_agent/ui/editions.css
+!/novel_agent/ui/learning.js
+!/novel_agent/ui/learning.css
 !/novel_agent/ui/editor.js
 !/novel_agent/ui/editor.css
 !/novel_agent/ui/desk.js
@@ -214,6 +221,8 @@
 !/tests/test_creator.py
 !/tests/test_planning.py
 !/tests/test_voice.py
+!/tests/test_editions.py
+!/tests/test_learning.py
 !/tests/test_editor.py
 !/tests/test_workflow.py
 !/tests/check_browser.py
