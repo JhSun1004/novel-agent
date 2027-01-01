@@ -225,7 +225,7 @@ function sidebar(){
      <div class="cap">写作与审稿</div>${['creator','editor','planning','voice'].map(navItem).join('')}
      <div class="cap">档案核对</div>${['bind','review','impact'].map(navItem).join('')}
     </details></nav>
-  <div class="bottom"><div id="release-slot" aria-live="polite">${releaseButton()}</div>${btn('help','使用指南','','','help')}<div class="local"><i></i>${data.demo?'本机体验 · 退出后清除':'本机档案 · 本地保存'}<small>v3.3.0</small></div></div></aside>
+  <div class="bottom"><div id="release-slot" aria-live="polite">${releaseButton()}</div>${btn('help','使用指南','','','help')}<div class="local"><i></i>${data.demo?'本机体验 · 退出后清除':'本机档案 · 本地保存'}<small>v3.6.0</small></div></div></aside>
   <button class="shade" data-act="menu" aria-label="收起菜单"></button>`;
 }
 function render(){

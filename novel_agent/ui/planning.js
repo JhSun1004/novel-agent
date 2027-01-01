@@ -124,6 +124,8 @@ const planningUI=(()=>{
    ${r.reasons?.map(t=>'<p class="warning">'+esc(t)+'</p>').join('')||''}
    <p class="raw p-text">${esc(r.body)}</p>
    <small>${r.anchor?'从《'+esc(chap(r.anchor))+'》起可引用':'全书可用'} · 有前提时以最晚依据为准</small>
+   ${r.sample?'<p class="tip">参考定稿《'+esc(chap(r.sample))+'》 · 该章改写或移动后暂停引用，等待核对。</p>':''}
+   ${r.pins?.study?'<div class="tip">风格学习 · '+esc(r.pins.study.scene)+' · '+esc(r.pins.study.title)+' · '+r.pins.study.refs.length+' 份依据'+(r.pins.study.through?' · 最早在第 '+r.pins.study.through+' 章之后引用':'')+'</div>':''}
    ${r.source?fact(r.source,r):''}
    ${r.beats.map(b=>`<div class="p-item"><div class="meta">${label('第 '+b.chapter+' 章',b.proof?'ready':'person')}
      <strong>${board.moves[b.move]}</strong>${b.proof?'已登记兑现':'计划'}</div>
@@ -145,7 +147,22 @@ const planningUI=(()=>{
  function sample(){
    return {kind:'thread',title:'',body:'',beats:[{chapter:chapter||current(),move:'build',text:'',proof:null}],entity:null,source:null,anchor:latest()};
  }
- const fields=r=>({kind:r.kind,title:r.title,body:r.body,beats:r.beats.map(b=>({...b})),entity:r.entity,source:r.source,anchor:r.anchor});
+ const fields=r=>({kind:r.kind,title:r.title,body:r.body,beats:r.beats.map(b=>({...b})),entity:r.entity,source:r.source,anchor:r.anchor,sample:r.sample||null,study:r.study||null});
+ async function learned(trend,origin){
+   await refresh();
+   if(!origin.isConnected||!panel.open)return;
+   const existing=trend.card&&row(trend.card);
+   const scope=trend.scene==='通用'?'':trend.scene+'场景中，';
+   start(existing||{...sample(),kind:'style',title:trend.scene+' · '+trend.title,
+     body:scope+trend.body,beats:[],anchor:trend.anchor,study:trend.id},existing);
+   $('#p-body').focus();
+ }
+ async function preference(title,body,docId,origin){
+   await refresh();
+   if(!origin.isConnected||!panel.open)return;
+   start({...sample(),kind:'style',title,body,anchor:docId||latest(),sample:docId,beats:[]});
+   $('#p-body').focus();
+ }
  function start(r,existing){
    editing={id:existing?.id,rev:existing?.rev,fields:fields(r)};
    formDialog();
@@ -172,6 +189,8 @@ const planningUI=(()=>{
      ${form('标题','<input id="p-title" maxlength="60" value="'+esc(r.title)+'">')}</div>
      ${form('长期意图或偏好 · 最多 1200 字符','<textarea class="editor" id="p-body">'+esc(r.body)+'</textarea>')}
      <p class="tip">这段文字会用于匹配范围内的创作。后期揭晓的情节请单独写进对应节点。</p>
+     ${r.sample?'<label class="tip"><input type="checkbox" id="p-sample" checked> 关联参考定稿《'+esc(chap(r.sample))+'》 · 改稿后暂停引用，取消勾选可解除关联</label>':''}
+     ${r.study?'<label class="tip"><input type="checkbox" id="p-study" checked> 关联风格学习的当前依据。样本失效或分歧过大时暂停引用。取消勾选将转为手动偏好。</label>':''}
      <div class="p-pair">${form('起用章','<select id="p-anchor">'+opt('','全书',r.anchor||'')+(r.anchor&&!chapters.has(r.anchor)?opt(r.anchor,'已失效',r.anchor):'')+anchorOpts+'</select>')}
      ${form('关联实体','<select id="p-owner">'+opt('','不限定',r.entity||'')+chosen+cards+'</select>')}</div>
      <datalist id="p-facts"></datalist>
@@ -265,6 +284,8 @@ const planningUI=(()=>{
     case 'p-save':{
       read();
       const action={op:'story-save',...editing,fields:{...editing.fields}};
+      if(action.fields.kind!=='style'||!$('#p-sample')?.checked)delete action.fields.sample;
+      if(action.fields.kind!=='style'||!$('#p-study')?.checked)delete action.fields.study;
       if(!arcs.includes(action.fields.kind))action.fields.beats=[];
       await preview(action);break;
     }
@@ -290,5 +311,5 @@ const planningUI=(()=>{
    el.nextElementSibling.textContent=n?.state==='ready'?chap(n.doc)+' · '+n.text:'';
    listFacts(el.value);
  });
- return {toolbar:buttons,refresh,show,act,confirm,saved,options,memory,pin,candidate,select:n=>{chapter=n}};
+ return {toolbar:buttons,refresh,show,act,confirm,saved,options,memory,pin,candidate,preference,learned,select:n=>{chapter=n}};
 })();
